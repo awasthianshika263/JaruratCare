@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – Jarurat Care</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #c8603a 0%, #e8845e 100%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      bottom: -150px; right: -80px;
+    }
+    .page-hero .section-tag { background: rgba(255,255,255,0.2); color: white; }
+    .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); color: white; margin-bottom: 1rem; }
+    .page-hero p { opacity: 0.9; max-width: 520px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
+
+    .about-body { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+
+    /* MISSION */
+    .mission-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 5rem; }
+    @media (max-width: 760px) { .mission-split { grid-template-columns: 1fr; } }
+    .mission-visual {
+      background: linear-gradient(135deg, var(--sage-light), var(--peach-light));
+      border-radius: 28px; padding: 3rem 2rem; text-align: center;
+      border: 1px solid var(--border);
+    }
+    .mission-visual .big-emoji { font-size: 5rem; display: block; margin-bottom: 1rem; }
+    .mission-visual p { color: var(--sage); font-family: 'Lora', serif; font-style: italic; font-size: 1.05rem; line-height: 1.6; }
+    .mission-text h2 { font-size: 1.9rem; margin-bottom: 1rem; color: var(--text); }
+    .mission-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.97rem; }
+    .mission-text .highlight {
+      background: var(--terracotta-light); border-left: 3px solid var(--terracotta);
+      padding: 1rem 1.2rem; border-radius: 0 12px 12px 0; margin-top: 1.5rem;
+      color: var(--brown); font-weight: 600; font-size: 0.95rem; line-height: 1.6;
+    }
+
+    /* VALUES */
+    .values { background: var(--warm-white); border-radius: 28px; padding: 3rem; margin-bottom: 5rem; border: 1px solid var(--border); }
+    .values h2 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+    .values > p { color: var(--muted); margin-bottom: 2.5rem; }
+    .values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    @media (max-width: 600px) { .values-grid { grid-template-columns: 1fr; } }
+    .value-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .value-icon {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .vi-1 { background: var(--sage-light); }
+    .vi-2 { background: var(--terracotta-light); }
+    .vi-3 { background: var(--peach-light); }
+    .vi-4 { background: #f0eeff; }
+    .value-item h4 { font-weight: 700; margin-bottom: 0.2rem; font-size: 0.97rem; }
+    .value-item p { color: var(--muted); font-size: 0.87rem; line-height: 1.6; }
+
+    /* TEAM */
+    .team { margin-bottom: 5rem; }
+    .team h2 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+    .team > p { color: var(--muted); margin-bottom: 2.5rem; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    @media (max-width: 760px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .team-grid { grid-template-columns: 1fr; } }
+    .team-card {
+      background: var(--warm-white); border-radius: var(--radius); padding: 1.8rem;
+      text-align: center; border: 1px solid var(--border); transition: all 0.3s;
+    }
+    .team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .team-avatar {
+      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 700; color: white;
+    }
+    .ta-1 { background: linear-gradient(135deg, var(--sage), #8ab090); }
+    .ta-2 { background: linear-gradient(135deg, var(--terracotta), #e8845e); }
+    .ta-3 { background: linear-gradient(135deg, #c8963a, #e8b460); }
+    .ta-4 { background: linear-gradient(135deg, #6b6bb0, #9090d0); }
+    .ta-5 { background: linear-gradient(135deg, #b06060, #d08080); }
+    .ta-6 { background: linear-gradient(135deg, #4a8a7a, #70b0a0); }
+    .team-card h4 { font-weight: 700; margin-bottom: 0.2rem; font-size: 0.97rem; }
+    .team-card .role { color: var(--terracotta); font-size: 0.82rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .team-card p { color: var(--muted); font-size: 0.83rem; line-height: 1.5; }
+
+    /* JOURNEY */
+    .journey { background: linear-gradient(135deg, var(--sage), #8ab090); border-radius: 28px; padding: 3.5rem 3rem; color: white; }
+    .journey h2 { color: white; font-size: 1.7rem; margin-bottom: 2rem; }
+    .timeline { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 2rem; }
+    .timeline::before { content:''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.3); }
+    .tl-item { position: relative; padding-bottom: 2rem; }
+    .tl-dot {
+      position: absolute; left: -1.7rem; top: 4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--peach); border: 2px solid white;
+    }
+    .tl-year { font-size: 0.8rem; font-weight: 700; opacity: 0.7; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem; }
+    .tl-text { font-size: 0.95rem; line-height: 1.6; opacity: 0.92; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><span class="heart">♥</span> Jarurat <span>Care</span></a>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About Us</a>
+    <a href="forms.html">Get Support</a>
+    <a href="chatbot.html">AI Assistant</a>
+    <a href="forms.html#volunteer" class="btn-nav">Volunteer →</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="section-tag">Our Story</div>
+  <h1>Built from <em>empathy</em>,<br/>driven by community</h1>
+  <p>Jarurat Care began with one simple belief — no one should suffer because they didn't know where to turn.</p>
+</div>
+
+<div class="about-body">
+
+  <!-- MISSION -->
+  <div class="mission-split fade-in">
+    <div class="mission-visual">
+      <span class="big-emoji">🌿</span>
+      <p>"Jarurat means 'need' in Hindi — and we exist to meet that need, one person at a time."</p>
+    </div>
+    <div class="mission-text">
+      <div class="section-tag">Our Mission</div>
+      <h2>Healthcare shouldn't be a <em>privilege</em></h2>
+      <p>In India, millions of people face a healthcare crisis not because of lack of care — but because they don't know how to access it. They don't know which doctor, which scheme, which helpline.</p>
+      <p>Jarurat Care bridges that gap. We're a community of volunteers, medical professionals, and social workers who guide patients through the system with warmth and clarity.</p>
+      <div class="highlight">
+        🎯 Our mission: Make quality healthcare guidance free, accessible, and human for every Indian.
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="values fade-in">
+    <div class="section-tag">What We Stand For</div>
+    <h2>Our Core Values</h2>
+    <p>Everything we do flows from these four beliefs.</p>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-icon vi-1">🤝</div>
+        <div>
+          <h4>Compassion First</h4>
+          <p>Every patient is a person, not a ticket number. We listen before we act.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon vi-2">🌍</div>
+        <div>
+          <h4>Radical Inclusion</h4>
+          <p>We serve anyone — regardless of caste, religion, income, or language.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon vi-3">🔒</div>
+        <div>
+          <h4>Privacy & Trust</h4>
+          <p>Your information is sacred. We never share your data without consent.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon vi-4">⚡</div>
+        <div>
+          <h4>Speed of Response</h4>
+          <p>Health emergencies don't wait. Neither do we. Our team responds within 24 hrs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="team fade-in">
+    <div class="section-tag sage">The People Behind It</div>
+    <h2>Our Team</h2>
+    <p>A passionate mix of doctors, tech folks, and social workers — all volunteers at heart.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar ta-1">H</div>
+        <h4>Harika M.</h4>
+        <div class="role">Founder & Director</div>
+        <p>Public health advocate with 8 years in community healthcare programs.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta-2">S</div>
+        <h4>Dr. Suresh K.</h4>
+        <div class="role">Medical Advisor</div>
+        <p>MBBS, MD with expertise in rural healthcare outreach programs.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta-3">N</div>
+        <h4>Neha G.</h4>
+        <div class="role">Volunteer Coordinator</div>
+        <p>Manages our network of 400+ volunteers across 18 cities in India.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta-4">A</div>
+        <h4>Arjun P.</h4>
+        <div class="role">Tech Lead</div>
+        <p>Full-stack developer building tools to scale our impact with technology.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta-5">M</div>
+        <h4>Meera R.</h4>
+        <div class="role">Mental Health Lead</div>
+        <p>Clinical psychologist specializing in community mental health care.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta-6">V</div>
+        <h4>Vijay T.</h4>
+        <div class="role">Outreach & Partnerships</div>
+        <p>Builds bridges with hospitals, pharma donors, and government bodies.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOURNEY -->
+  <div class="journey fade-in">
+    <h2>📅 Our Journey</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2021</div>
+        <div class="tl-text">Jarurat Care founded by Harika M. after witnessing a patient unable to navigate government hospital queues in Hyderabad.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2022</div>
+        <div class="tl-text">First 100 patients helped. Volunteer network grows to 50 people across UP and Telangana.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2023</div>
+        <div class="tl-text">Launched mental health support vertical. Partnered with 3 hospitals and 2 pharmaceutical companies for medicine access.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2024</div>
+        <div class="tl-text">Expanded to 18 cities. 1,000+ patients helped. Launched volunteer training program.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2025–26</div>
+        <div class="tl-text">Introducing AI-powered health assistant to provide 24/7 support. Goal: 10,000 patients helped by 2027.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">♥ Jarurat <span>Care</span></div>
+      <p class="footer-desc">A community-driven healthcare support NGO helping patients across India access the care they deserve — for free.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="forms.html">Get Support</a>
+      <a href="forms.html#volunteer">Volunteer</a>
+      <a href="chatbot.html">AI Assistant</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">help@jaruratcare.org</a>
+      <a href="#">+91 98765 43210</a>
+      <a href="#">Lucknow, Uttar Pradesh</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Jarurat Care · Built with ♥ for the Jarurat Care Internship Assignment</div>
+</footer>
+
+<script>
+  function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+</script>
+</body>
+</html>

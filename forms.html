@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Get Support – Jarurat Care</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #5a7a5e 0%, #8ab090 100%);
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      color: white;
+    }
+    .page-hero .section-tag { background: rgba(255,255,255,0.2); color: white; }
+    .page-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: white; margin-bottom: 0.8rem; }
+    .page-hero p { opacity: 0.9; max-width: 480px; margin: 0 auto; }
+
+    .forms-body { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+
+    /* TABS */
+    .tab-row {
+      display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+      background: var(--warm-white); border-radius: 16px; padding: 0.5rem; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1; min-width: 120px; padding: 0.75rem 1rem; border-radius: 12px;
+      border: none; background: transparent; color: var(--muted); font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.25s; text-align: center;
+    }
+    .tab-btn.active { background: var(--sage); color: white; box-shadow: 0 4px 12px rgba(90,122,94,0.2); }
+    .tab-btn:not(.active):hover { background: var(--sage-light); color: var(--sage); }
+
+    .form-section { display: none; animation: fadeUp 0.3s ease; }
+    .form-section.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .form-card {
+      background: var(--warm-white); border-radius: 24px; padding: 2.5rem;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .form-card-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .form-card-header h2 { font-size: 1.5rem; color: var(--text); margin-bottom: 0.3rem; }
+    .form-card-header p { color: var(--muted); font-size: 0.9rem; }
+    .form-icon { font-size: 2.2rem; margin-bottom: 0.5rem; display: block; }
+
+    /* INFO STRIP */
+    .info-strip {
+      display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;
+    }
+    .info-pill {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--sage-light); color: var(--sage);
+      border-radius: 50px; padding: 0.4rem 0.9rem; font-size: 0.82rem; font-weight: 600;
+    }
+
+    .section-divider { font-weight: 700; font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 1.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+
+    /* CHECKBOX GROUP */
+    .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .check-item { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+    .check-item input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--sage); }
+    .check-item span { font-size: 0.88rem; color: var(--text); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><span class="heart">♥</span> Jarurat <span>Care</span></a>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="forms.html" class="active">Get Support</a>
+    <a href="chatbot.html">AI Assistant</a>
+    <a href="forms.html#volunteer" class="btn-nav">Volunteer →</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="section-tag">We're Here For You</div>
+  <h1>How can we help you?</h1>
+  <p>Choose what applies to you — our team will reach out within 24 hours.</p>
+</div>
+
+<div class="forms-body">
+
+  <!-- TABS -->
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showForm('patient')">🏥 Patient Support</button>
+    <button class="tab-btn" id="tab-volunteer" onclick="showForm('volunteer')">🤝 Volunteer</button>
+    <button class="tab-btn" onclick="showForm('contact')">📩 Contact Us</button>
+  </div>
+
+  <!-- PATIENT FORM -->
+  <div class="form-section active" id="form-patient">
+    <div class="form-card">
+      <div class="form-card-header">
+        <span class="form-icon">🏥</span>
+        <h2>Patient Support Request</h2>
+        <p>Tell us about your situation and we'll connect you with the right support.</p>
+      </div>
+
+      <div class="info-strip">
+        <div class="info-pill">✓ Free of cost</div>
+        <div class="info-pill">✓ Response within 24 hrs</div>
+        <div class="info-pill">✓ 100% confidential</div>
+      </div>
+
+      <div class="section-divider">Personal Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. Priya Sharma" id="p-name"/>
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" placeholder="32" min="1" max="120"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" placeholder="+91 98765 43210" id="p-phone"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" placeholder="Lucknow"/>
+        </div>
+        <div class="form-group">
+          <label>State</label>
+          <select>
+            <option value="">-- Select State --</option>
+            <option>Uttar Pradesh</option><option>Delhi</option><option>Maharashtra</option>
+            <option>Bihar</option><option>Rajasthan</option><option>Madhya Pradesh</option>
+            <option>Gujarat</option><option>Karnataka</option><option>Telangana</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-divider">Medical Information</div>
+      <div class="form-group">
+        <label>Type of Support Needed <span class="req">*</span></label>
+        <select id="p-support">
+          <option value="">-- Select type --</option>
+          <option>Medical Consultation Guidance</option>
+          <option>Medicine / Equipment Assistance</option>
+          <option>Mental Health Support</option>
+          <option>Emergency Care Information</option>
+          <option>Financial Aid / Government Schemes</option>
+          <option>Hospital / Doctor Referral</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>How urgent is your situation?</label>
+        <select>
+          <option>Not urgent – need guidance</option>
+          <option>Moderate – within a week</option>
+          <option>Urgent – within 48 hours</option>
+          <option>Emergency – immediate</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Brief Description of Your Situation <span class="req">*</span></label>
+        <textarea id="p-desc" placeholder="Please share what you're going through. The more detail you provide, the better we can help..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Preferred Contact Method</label>
+        <div class="checkbox-group">
+          <label class="check-item"><input type="checkbox" checked/><span>Phone Call</span></label>
+          <label class="check-item"><input type="checkbox"/><span>WhatsApp</span></label>
+          <label class="check-item"><input type="checkbox"/><span>Email</span></label>
+          <label class="check-item"><input type="checkbox"/><span>Any</span></label>
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm('patient-success')">Submit Support Request →</button>
+      <div class="success-msg" id="patient-success">
+        ✅ Your request has been received! Our team will contact you within 24 hours. Thank you for trusting Jarurat Care.
+      </div>
+    </div>
+  </div>
+
+  <!-- VOLUNTEER FORM -->
+  <div class="form-section" id="form-volunteer">
+    <div class="form-card">
+      <div class="form-card-header">
+        <span class="form-icon">🤝</span>
+        <h2>Volunteer Registration</h2>
+        <p>Join our mission. Your time can change someone's life.</p>
+      </div>
+
+      <div class="info-strip">
+        <div class="info-pill">✓ 400+ volunteers</div>
+        <div class="info-pill">✓ Flexible hours</div>
+        <div class="info-pill">✓ Certificate provided</div>
+      </div>
+
+      <div class="section-divider">Your Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Rahul Verma" id="v-name"/>
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" placeholder="25" min="18"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" placeholder="rahul@email.com" id="v-email"/>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+91 99000 11223"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" placeholder="Delhi"/>
+        </div>
+        <div class="form-group">
+          <label>Highest Qualification</label>
+          <select>
+            <option>12th / Intermediate</option>
+            <option>Bachelor's Degree</option>
+            <option>Master's Degree</option>
+            <option>MBBS / Medical Degree</option>
+            <option>PhD / Doctorate</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-divider">Volunteering Details</div>
+      <div class="form-group">
+        <label>Your Profession / Background <span class="req">*</span></label>
+        <select>
+          <option value="">-- Select --</option>
+          <option>Medical Professional (Doctor/Nurse/Pharmacist)</option>
+          <option>Medical Student</option>
+          <option>General Student</option>
+          <option>NGO / Social Worker</option>
+          <option>IT / Technology</option>
+          <option>Business / Management</option>
+          <option>Educator / Teacher</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Area of Interest <span class="req">*</span></label>
+        <div class="checkbox-group">
+          <label class="check-item"><input type="checkbox"/><span>Patient Outreach</span></label>
+          <label class="check-item"><input type="checkbox"/><span>Medical Guidance</span></label>
+          <label class="check-item"><input type="checkbox"/><span>Tech / Web</span></label>
+          <label class="check-item"><input type="checkbox"/><span>Awareness Campaigns</span></label>
+          <label class="check-item"><input type="checkbox"/><span>Fundraising</span></label>
+          <label class="check-item"><input type="checkbox"/><span>On-Ground Support</span></label>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Available Hours / Week</label>
+          <select>
+            <option>1–3 hours</option>
+            <option>4–8 hours</option>
+            <option>8–15 hours</option>
+            <option>15+ hours (Full-time)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Can you travel for outreach?</label>
+          <select>
+            <option>No – online only</option>
+            <option>Yes – within my city</option>
+            <option>Yes – nearby cities</option>
+            <option>Yes – anywhere</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Why do you want to volunteer with Jarurat Care?</label>
+        <textarea placeholder="Tell us your motivation and any relevant experience..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm('volunteer-success')">Register as Volunteer →</button>
+      <div class="success-msg" id="volunteer-success">
+        🎉 Welcome to the Jarurat Care family! We'll send you an onboarding email within 48 hours.
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div class="form-section" id="form-contact">
+    <div class="form-card">
+      <div class="form-card-header">
+        <span class="form-icon">📩</span>
+        <h2>Contact Us</h2>
+        <p>Partnership, media, feedback, or just a hello — we'd love to hear from you.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Your Name <span class="req">*</span></label>
+        <input type="text" placeholder="Ananya Singh"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" placeholder="you@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Organisation (if any)</label>
+          <input type="text" placeholder="Company / NGO name"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject <span class="req">*</span></label>
+        <select>
+          <option>General Enquiry</option>
+          <option>Partnership / Collaboration</option>
+          <option>Donation / Funding</option>
+          <option>Media / Press</option>
+          <option>Feedback or Suggestion</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message <span class="req">*</span></label>
+        <textarea placeholder="Write your message here..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm('contact-success')">Send Message →</button>
+      <div class="success-msg" id="contact-success">
+        📬 Message sent! We typically respond within 1–2 business days.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">♥ Jarurat <span>Care</span></div>
+      <p class="footer-desc">A community-driven healthcare support NGO helping patients across India access the care they deserve — for free.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="forms.html">Get Support</a>
+      <a href="chatbot.html">AI Assistant</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">help@jaruratcare.org</a>
+      <a href="#">+91 98765 43210</a>
+      <a href="#">Lucknow, Uttar Pradesh</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Jarurat Care · Built with ♥ for the Jarurat Care Internship Assignment</div>
+</footer>
+
+<script>
+  function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+
+  function showForm(name) {
+    document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('form-' + name).classList.add('active');
+    const idx = { patient: 0, volunteer: 1, contact: 2 };
+    document.querySelectorAll('.tab-btn')[idx[name]].classList.add('active');
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+  }
+
+  function submitForm(successId) {
+    const el = document.getElementById(successId);
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 6000);
+  }
+
+  // Auto-open volunteer tab from anchor
+  if (window.location.hash === '#volunteer') showForm('volunteer');
+</script>
+</body>
+</html>
